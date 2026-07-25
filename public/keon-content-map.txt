@@ -1,0 +1,116 @@
+KEON LABELS — CONTENT PLACEMENT MAP
+=====================================
+Source site: https://keonlabels.com.au/
+Target: src/routes/index.tsx (redesigned home page)
+
+Legend:
+  [ADDED]    = new section added in this redesign
+  [KEPT]     = already present in redesign, mapped to source copy
+  [REMOVED]  = section removed per request
+  [MOVED]    = content merged into another section
+
+----------------------------------------------------------------
+1. HERO
+   Source: current site H1/tagline + "LABELS & STICKERS SHEETS ONLINE"
+   Target: <section className="relative overflow-hidden">  (HERO)
+   Status: [KEPT]
+
+2. QUICK SHOPPING (Categories)
+   Source: current site main menu / "SHOP BY SHAPE, SIZE, LASER, INKJET..."
+   Target: <Section id="labels">
+   Status: [KEPT]
+
+3. SHOP BY SHAPE & SIZE + NEWSLETTER
+   Source: sidebar widget on current site ("SHOP BY SHAPE / SELECT LABEL SIZE")
+           + "STAY TUNED AND UP TO DATE" MailChimp form
+   Target: <ShapeSizeAndNewsletter /> (called where APPLICATIONS section used to be)
+   Status: [ADDED]  --  matches the uploaded reference image.
+
+4. WHY CHOOSE KEON
+   Source: "Why Choose Keon Labels for Online Labels Australia"
+   Target: <Section> "A trusted Australian label partner"
+   Status: [KEPT]
+
+5. MATERIALS & FINISHES
+   Source: "Choose from Cast Gloss White, Matt White, Fluorescent, Brown Kraft & Synthetics..."
+   Target: <Section> "Choose from a comprehensive range"
+   Status: [KEPT]
+
+6. LASER VS INKJET
+   Source: "DO YOU NEED LASER OR INKJET LABELS?" block
+   Target: <Section> two-card comparison
+   Status: [KEPT]
+
+7. BUY LABELS ONLINE AUSTRALIA (dark violet band)
+   Source: "Buy Labels Online Australia" paragraphs
+           + "Browse our Range of Labels for Sale Online in Australia"
+   Target: <section className="bg-[var(--violet-dark)]"> after Story section
+   Status: [ADDED]
+
+8. DOES YOUR BUSINESS REQUIRE QUALITY STICKER SHEETS (soft tinted split)
+   Source: "Does Your Business Require Quality Sticker Sheets?" paragraphs
+           + Efficiency / Variety / Longevity list from
+             "Labels Australia: Printing Your Own Labels is Beneficial"
+   Target: <section className="bg-[var(--violet-tint)]/40">
+   Status: [ADDED]  (replaces the removed "benefits" section, keeps same 3 pillars)
+
+9. HOW IT WORKS (5 steps)
+   Source: implicit ordering flow described across the current site
+   Target: <Section> "Order labels in five simple steps"
+   Status: [KEPT]
+
+10. OUR STORY / WELCOME TO KEON LABELS
+    Source: "Welcome to Keon Labels" + founder Leslie A. Watts biography
+    Target: <Section> "Welcome to Keon Labels" split layout
+    Status: [KEPT]
+
+11. TRUST CARDS
+    Source: "FAST SHIPPING / 24 HOUR ORDERING / AUSTRALIAN BUSINESS" trio
+    Target: <Section> three cards
+    Status: [KEPT]
+
+12. TESTIMONIALS
+    Source: implied social proof (not on current site verbatim)
+    Target: <Section> "What our customers say"
+    Status: [KEPT]
+
+13. BULK CTA
+    Source: "Please email us for bulk quantity discount prices..."
+    Target: <Section id="bulk">
+    Status: [KEPT]
+
+14. FAQ / SEO
+    Source: general FAQs derived from current site
+    Target: <Section> FAQ accordion + keyword chips
+    Status: [KEPT]
+
+15. FINAL CTA
+    Source: closing "Browse our collections today or get in touch..."
+    Target: <Section> final CTA card
+    Status: [KEPT]
+
+----------------------------------------------------------------
+REMOVED (per request)
+----------------------------------------------------------------
+- "The benefits of printing your own labels"
+    was Section between STORY and TRUST CARDS.
+    Efficiency / Variety / Longevity content preserved inside
+    section 8 (Does Your Business Require Quality Sticker Sheets)
+    so the copy is not lost.
+
+- "Labels for every business need" (Applications grid)
+    was Section between LASER-VS-INKJET and HOW-IT-WORKS.
+    Replaced by section 3 (Shape/Size + Newsletter).
+    Individual application types still surface in:
+      * CATEGORIES cards (Waterproof, Shipping, Freezer, Kraft, Fluoro...)
+      * MATERIALS & FINISHES swatches
+
+----------------------------------------------------------------
+RESPONSIVENESS NOTES
+----------------------------------------------------------------
+- All new grids use mobile-first columns:
+    grid-cols-1 -> sm:grid-cols-2 -> lg:grid-cols-4 (stats)
+    grid-cols-2 -> sm:grid-cols-4 (shape selector)
+- Newsletter form: single column on mobile, 2-col first/last name at sm+
+- Dark violet band: single column below lg, 2-col at lg+
+- No fixed widths; everything constrained by max-w-7xl with px-6 gutters.
